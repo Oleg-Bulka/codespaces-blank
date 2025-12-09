@@ -1,0 +1,5 @@
+import requests
+
+data = {
+    "owner_tg_id": 0,
+    "prompt": "Р В РЎСџР РЋР вЂљР В РЎвЂ
