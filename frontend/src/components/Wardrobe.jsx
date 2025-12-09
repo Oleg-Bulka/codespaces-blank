@@ -31,16 +31,21 @@ export default function Wardrobe(){
       )}
 
       {selectedCategory && (
-        <div>
-          <button onClick={()=>setSelectedCategory(null)}>Назад</button>
-          <h3>{selectedCategory}</h3>
-          <div className='grid'>
-            {items.filter(i=>i.category===selectedCategory).map(it=>(
-              <div key={it.id} className='item'>
-                <img src={it.image_front?.replace('./','/')} alt='' />
-                <div><b>Стиль:</b> {it.style||'—'}</div>
-                <div>{it.description}</div>
-              </div>
+<div className='grid'>
+  {items.filter(i=>i.category===selectedCategory).map(it=>(
+    <div key={it.id} className='item'>
+
+      {/* 🔥 Правильный путь к изображению */}
+      <img
+        src={`http://88.218.122.181:8000/${it.image_front.replace('./', '')}`}
+        alt=""
+      />
+
+      <div><b>Стиль:</b> {it.style || '—'}</div>
+      <div>{it.description}</div>
+    </div>
+  ))}
+</div>
             ))}
             {items.filter(i=>i.category===selectedCategory).length===0 && <div>В этой категории ещё нет вещей.</div>}
           </div>

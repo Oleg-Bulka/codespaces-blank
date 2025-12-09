@@ -13,21 +13,36 @@ export default function ItemForm({onClose, ownerId}){
   const [loading,setLoading]=useState(false)
 
   async function submit(e){
-    e.preventDefault()
-    if(!front||!back) return alert('Загрузите front и back фото')
-    const fd=new FormData()
-    fd.append('owner_tg_id', ownerId)
-    fd.append('category', category)
-    fd.append('style', style)
-    fd.append('thermo_min', tmin)
-    fd.append('thermo_max', tmax)
-    fd.append('front', front)
-    fd.append('back', back)
-    setLoading(true)
-    try{ await axios.get("http://88.218.122.181:8000/api/items", { params: { owner_tg_id: 0 } }); onClose(); }
-    catch(e){ alert('Ошибка: '+(e.response?.data?.detail||e.message)) }
-    setLoading(false)
+  e.preventDefault();
+  if (!front || !back) return alert('Загрузите front и back фото');
+
+  const fd = new FormData();
+  fd.append("owner_tg_id", ownerId);
+  fd.append("category", category);
+  fd.append("style", style);
+  fd.append("thermo_min", tmin);
+  fd.append("thermo_max", tmax);
+  fd.append("front", front);
+  fd.append("back", back);
+
+  setLoading(true);
+
+  try {
+    await axios.post(
+      "http://88.218.122.181:8000/api/items",
+      fd,
+      { headers: { "Content-Type": "multipart/form-data" } }
+    );
+
+    // закрываем форму и обновляем гардероб
+    onClose();
+  } catch (e) {
+    alert("Ошибка: " + (e.response?.data?.detail || e.message));
   }
+
+  setLoading(false);
+}
+
 
   return (
     <div className='modal'>
